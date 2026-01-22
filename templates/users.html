@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>רשימת משתמשים</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container table-container">
+        
+        <div class="header-split">
+            <h1>👥 משתמשים</h1>
+            <div class="badge">סה"כ: {{ count }}</div>
+        </div>
+
+        <form action="/users" method="GET" class="search-box">
+            <input type="text" name="q" placeholder="🔍 חיפוש לפי שם..." class="search-input">
+            <button type="submit" class="btn-search">חפש</button>
+            <a href="/users" class="btn-reset">נקה</a>
+        </form>
+        
+        <table class="styled-table">
+            <thead>
+                <tr>
+                    <th>מספר</th>
+                    <th>שם מלא</th>
+                    <th>כתובת אימייל</th>
+                    <th>פעולות</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.id }}</td>
+                    <td>{{ user.name }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>
+                        <div style="display: flex; gap: 10px; justify-content: center;">
+                            <a href="/edit/{{ user.id }}" class="btn-edit">✏️ עריכה</a>
+                            
+                            <a href="/delete/{{ user.id }}" class="btn-delete" onclick="return confirm('למחוק?')">❌ מחיקה</a>
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" style="text-align:center;">לא נמצאו תוצאות...</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <a href="/" class="btn">➕ הוסף משתמש חדש</a>
+    </div>
+</body>
+</html>

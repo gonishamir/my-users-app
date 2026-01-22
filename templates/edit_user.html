@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>עריכת משתמש</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>✏️ עריכת פרטים</h1>
+        <p class="subtitle">שינוי פרטים עבור משתמש מספר {{ user.id }}</p>
+        
+        <form action="/update/{{ user.id }}" method="POST">
+            <div class="form-group">
+                <label>שם מלא</label>
+                <input type="text" name="name" value="{{ user.name }}" required>
+            </div>
+            
+            <div class="form-group">
+                <label>כתובת אימייל</label>
+                <input type="email" name="email" value="{{ user.email }}" required>
+            </div>
+            
+            <button type="submit" class="btn-primary" style="background-color: #f39c12;">💾 שמור שינויים</button>
+        </form>
+
+        <a href="/users" class="secondary-link">ביטול וחזרה לרשימה</a>
+    </div>
+</body>
+</html>

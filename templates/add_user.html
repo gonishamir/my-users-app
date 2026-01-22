@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>הוספת משתמש חדש</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 הרשמה למערכת</h1>
+        
+        <p class="subtitle">הזן את פרטי המשתמש החדש כדי להוסיפו למאגר</p>
+        
+        <form action="/add" method="POST">
+            <div class="form-group">
+                <label>שם מלא</label>
+                <input type="text" name="name" placeholder="לדוגמה: גוני שמיר" required>
+            </div>
+            
+            <div class="form-group">
+                <label>כתובת אימייל</label>
+                <input type="email" name="email" placeholder="goni@example.com" required>
+            </div>
+            
+            <button type="submit" class="btn-primary">שמור משתמש</button>
+        </form>
+
+        <a href="/users" class="secondary-link">⬅ צפייה בכל המשתמשים</a>
+    </div>
+</body>
+</html>
