@@ -5,10 +5,10 @@ app = Flask(__name__)
 
 # --- הגדרות התחברות למסד הנתונים ---
 DB_CONFIG = {
-    'host': '127.0.0.1',
+    'host': '0.0.0.0',
     'port': 3307,          # אם זה לא מתחבר, נסי לשנות ל-3306
     'user': 'root',
-    'password': 'YOUR_PASSWORD_HERE',    # הסיסמה שלך
+    'password': 'somepassword',    # הסיסמה שלך
     'database': 'my_test_db'
 }
 
